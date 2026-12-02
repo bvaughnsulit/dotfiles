@@ -4,3 +4,6 @@ wrap = true
 wrap_style = "gutter"
 scroll_offset = 4
 q_quits = true
+single_file_view = true
+show_commits = false
+theme_light = github-light

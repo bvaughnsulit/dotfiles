@@ -12,6 +12,7 @@ gui:
   enlargedSideViewLocation: top
   portraitMode: auto
   useHunkModeInDiffView: true
+  showDivergenceFromBaseBranch: 'arrowAndNumber'
   theme:
     selectedLineBgColor:
       - reverse
