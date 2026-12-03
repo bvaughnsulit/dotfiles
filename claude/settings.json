@@ -27,7 +27,11 @@
             "Bash(killall:*)"
         ],
         "defaultMode": "auto",
-        "blockWritesOutsideWorkingDirectories": true
+        "blockWritesOutsideWorkingDirectories": true,
+        "additionalDirectories": [
+            "~/working-docs/",
+            "~/dev/local-config/agents/"
+        ]
     },
     "model": "opus",
     "hooks": {
