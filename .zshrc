@@ -50,9 +50,6 @@ alias venv='source venv/bin/activate'
 alias pr='gh pr checkout'
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
-# add computer-specific configs in a separate, non-committed file
-[[ ! -f ~/.zshrc_addtl ]] || source ~/.zshrc_addtl
-
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(~/.docker/completions $fpath)
 autoload -Uz compinit
