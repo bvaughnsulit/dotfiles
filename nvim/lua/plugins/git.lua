@@ -65,37 +65,28 @@ return {
                             gitsigns.diffthis(git.get_git_base_hash(), { unified = true }, cb)
                         end
                     end
-                    -- TODO: possible to have inline hunk 2/n like with / searching?
+
+                    local go_to_hunk = function(direction)
+                        vim.schedule(
+                            function()
+                                gitsigns.nav_hunk(direction, {
+                                    wrap = false,
+                                    preview = true,
+                                    foldopen = true,
+                                    target = "all",
+                                })
+                            end
+                        )
+                    end
+
                     map("n", "]c", function()
                         if vim.wo.diff then vim.cmd.normal({ "]c", bang = true }) end
-                        open_unified(function()
-                            vim.schedule(
-                                function()
-                                    gitsigns.nav_hunk("next", {
-                                        wrap = false,
-                                        preview = true,
-                                        foldopen = true,
-                                        target = "all",
-                                    })
-                                end
-                            )
-                        end)
+                        go_to_hunk("next")
                     end)
 
                     map("n", "[c", function()
                         if vim.wo.diff then vim.cmd.normal({ "[c", bang = true }) end
-                        open_unified(function()
-                            vim.schedule(
-                                function()
-                                    gitsigns.nav_hunk("prev", {
-                                        wrap = false,
-                                        preview = true,
-                                        foldopen = true,
-                                        target = "all",
-                                    })
-                                end
-                            )
-                        end)
+                        go_to_hunk("prev")
                     end)
 
                     -- Actions
