@@ -33,6 +33,7 @@
             "~/dev/local-config/agents/"
         ]
     },
+    "disableClaudeAiConnectors": true,
     "model": "opus",
     "hooks": {
         "Notification": [
